@@ -11,8 +11,20 @@
 
 #include "lcd_config.h"
 
-#include "stm32g0xx_hal.h"
-
+#if defined(STM32F0)
+#include "stm32f0xx_hal.h"
+#elif defined(STM32F1)
+#include "stm32f1xx_hal.h"
+#elif defined(STM32F4)
+#include "stm32f4xx_hal.h"
+#include "stm32f4xx_hal_gpio.h"
+#elif defined(STM32F3)
+#include "stm32f3xx_hal.h"
+#elif defined(STM32F7)
+#include "stm32f7xx_hal.h"
+#else
+#error "1602 library was tested only on STM32F0, STM32F1, STM32F3, STM32F4, STM32F7 MCU families."
+#endif
 
 /* COMMANDS */
 #define LCD_CLEARDISPLAY    0x01

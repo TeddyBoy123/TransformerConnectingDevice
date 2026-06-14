@@ -51,10 +51,10 @@ static void fallingEdge(void)
 static void sendCommand(char cmd)
 {
 	#ifdef LCD8Bit
-    	HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_RESET);
+    	HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_RESET);
 		send8Bits(cmd);
 	#else
-	    HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_RESET);
+	    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_RESET);
 		send4Bits(cmd >> 4);
 		send4Bits(cmd);
 	#endif
@@ -63,10 +63,10 @@ static void sendCommand(char cmd)
 static void sendData(char data)
 {
 	#ifdef LCD8Bit
-    	HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_SET);
+    	HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_SET);
 		send8Bits(data);
 	#else
-	    HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_SET);
+	    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_SET);
 		send4Bits(data >> 4);
 		send4Bits(data);
 	#endif
@@ -94,7 +94,7 @@ void writeLCD (char *str)
 void initLCD(void)
 {
     HAL_GPIO_WritePin(GPIO_PORT, E_Pin,  	 GPIO_PIN_RESET);
-    HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, 	 GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, 	 GPIO_PIN_RESET);
 
 	HAL_Delay(50);
 

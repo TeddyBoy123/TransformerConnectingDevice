@@ -10,16 +10,16 @@
 
 
 /* CONFIG FOR LIBRARY USER */
-#define GPIO_PORT GPIOA
+#define GPIO_PORT GPIOC
 
 //4 pin mode -> pins
-#define DATA5_Pin GPIO_PIN_4
-#define DATA6_Pin GPIO_PIN_5
-#define DATA7_Pin GPIO_PIN_12
-#define DATA8_Pin GPIO_PIN_11
+#define DATA5_Pin GPIO_PIN_5
+#define DATA6_Pin GPIO_PIN_6
+#define DATA7_Pin GPIO_PIN_7
+#define DATA8_Pin GPIO_PIN_8
 
-#define RS_LED_Pin GPIO_PIN_6
-#define E_Pin  GPIO_PIN_7
+#define RS_Pin GPIO_PIN_9
+#define E_Pin  GPIO_PIN_10
 //RW Pin not used,connect to GND
 
 //if you want to work with 8 bit mode uncomment the area which is given below
