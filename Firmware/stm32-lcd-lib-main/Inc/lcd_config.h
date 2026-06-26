@@ -1,36 +1,21 @@
 #ifndef INC_LCD_CONFIG_H_
 #define INC_LCD_CONFIG_H_
 
-// Choose a microcontroller family
-//#define STM32F0
-//#define STM32F1
-#define STM32F3
-//#define STM32F4
-//#define STM32F7
+
+#include "main.h"
 
 
-/* CONFIG FOR LIBRARY USER */
-#define GPIO_PORT GPIOC
 
-//4 pin mode -> pins
-#define DATA5_Pin GPIO_PIN_5
-#define DATA6_Pin GPIO_PIN_6
-#define DATA7_Pin GPIO_PIN_7
-#define DATA8_Pin GPIO_PIN_8
+/* All LCD pins are on GPIOA */
+#define GPIO_PORT GPIOA
 
-#define RS_Pin GPIO_PIN_9
-#define E_Pin  GPIO_PIN_10
-//RW Pin not used,connect to GND
-
-//if you want to work with 8 bit mode uncomment the area which is given below
-
-/*
-#define LCD8Bit
-#define DATA1_Pin GPIO_PIN_1
-#define DATA2_Pin GPIO_PIN_2
-#define DATA3_Pin GPIO_PIN_3
-#define DATA4_Pin GPIO_PIN_4
-*/
-
+/* Control pins */
+#define E_Pin EN_Pin
+#define RS_Pin RK_Pin
+/* Data pins expected by lcd.c */
+#define DATA5_Pin D4_Pin    // LCD D4
+#define DATA6_Pin D5_Pin    // LCD D5
+#define DATA7_Pin D6_Pin    // LCD D6
+#define DATA8_Pin D7_Pin    // LCD D7
 
 #endif /* INC_LCD_CONFIG_H_ */

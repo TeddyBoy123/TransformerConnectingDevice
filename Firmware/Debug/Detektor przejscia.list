@@ -35,17 +35,17 @@ Idx Name          Size      VMA       LMA       File off  Algn
                   CONTENTS, READONLY, DEBUGGING, OCTETS
  15 .debug_rnglists 00000c9d  00000000  00000000  0001af48  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 16 .debug_macro  0001b3e0  00000000  00000000  0001bbe5  2**0
+ 16 .debug_macro  00017e71  00000000  00000000  0001bbe5  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 17 .debug_line   0001217c  00000000  00000000  00036fc5  2**0
+ 17 .debug_line   00012186  00000000  00000000  00033a56  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 18 .debug_str    0009dbff  00000000  00000000  00049141  2**0
+ 18 .debug_str    0009d62f  00000000  00000000  00045bdc  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 19 .comment      00000043  00000000  00000000  000e6d40  2**0
+ 19 .comment      00000043  00000000  00000000  000e320b  2**0
                   CONTENTS, READONLY
- 20 .debug_frame  00003f84  00000000  00000000  000e6d84  2**2
+ 20 .debug_frame  00003f84  00000000  00000000  000e3250  2**2
                   CONTENTS, READONLY, DEBUGGING, OCTETS
- 21 .debug_line_str 00000070  00000000  00000000  000ead08  2**0
+ 21 .debug_line_str 00000070  00000000  00000000  000e71d4  2**0
                   CONTENTS, READONLY, DEBUGGING, OCTETS
 
 Disassembly of section .text:
@@ -1502,7 +1502,7 @@ static void MX_GPIO_Init(void)
  8000a20:	687b      	ldr	r3, [r7, #4]
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOA, D4_Pin|D5_Pin|EN_Pin|RS_Pin
+  HAL_GPIO_WritePin(GPIOA, D4_Pin|D5_Pin|EN_Pin|RK_Pin
  8000a22:	494b      	ldr	r1, [pc, #300]	@ (8000b50 <MX_GPIO_Init+0x1a4>)
  8000a24:	23a0      	movs	r3, #160	@ 0xa0
  8000a26:	05db      	lsls	r3, r3, #23
@@ -1572,9 +1572,9 @@ static void MX_GPIO_Init(void)
  8000a88:	0010      	movs	r0, r2
  8000a8a:	f001 fcf3 	bl	8002474 <HAL_GPIO_Init>
 
-  /*Configure GPIO pins : D4_Pin D5_Pin EN_Pin RS_Pin
+  /*Configure GPIO pins : D4_Pin D5_Pin EN_Pin RK_Pin
                            D6_Pin D7_Pin */
-  GPIO_InitStruct.Pin = D4_Pin|D5_Pin|EN_Pin|RS_Pin
+  GPIO_InitStruct.Pin = D4_Pin|D5_Pin|EN_Pin|RK_Pin
  8000a8e:	193b      	adds	r3, r7, r4
  8000a90:	4a2f      	ldr	r2, [pc, #188]	@ (8000b50 <MX_GPIO_Init+0x1a4>)
  8000a92:	601a      	str	r2, [r3, #0]
@@ -3274,44 +3274,23 @@ void TIM14_IRQHandler(void)
  8001440:	2000013c 	.word	0x2000013c
 
 08001444 <_sbrk>:
- *
- * @param incr Memory size
- * @return Pointer to allocated memory
- */
-void *_sbrk(ptrdiff_t incr)
-{
  8001444:	b580      	push	{r7, lr}
  8001446:	b086      	sub	sp, #24
  8001448:	af00      	add	r7, sp, #0
  800144a:	6078      	str	r0, [r7, #4]
-  extern uint8_t _end; /* Symbol defined in the linker script */
-  extern uint8_t _estack; /* Symbol defined in the linker script */
-  extern uint32_t _Min_Stack_Size; /* Symbol defined in the linker script */
-  const uint32_t stack_limit = (uint32_t)&_estack - (uint32_t)&_Min_Stack_Size;
  800144c:	4a14      	ldr	r2, [pc, #80]	@ (80014a0 <_sbrk+0x5c>)
  800144e:	4b15      	ldr	r3, [pc, #84]	@ (80014a4 <_sbrk+0x60>)
  8001450:	1ad3      	subs	r3, r2, r3
  8001452:	617b      	str	r3, [r7, #20]
-  const uint8_t *max_heap = (uint8_t *)stack_limit;
  8001454:	697b      	ldr	r3, [r7, #20]
  8001456:	613b      	str	r3, [r7, #16]
-  uint8_t *prev_heap_end;
-
-  /* Initialize heap end at first call */
-  if (NULL == __sbrk_heap_end)
  8001458:	4b13      	ldr	r3, [pc, #76]	@ (80014a8 <_sbrk+0x64>)
  800145a:	681b      	ldr	r3, [r3, #0]
  800145c:	2b00      	cmp	r3, #0
  800145e:	d102      	bne.n	8001466 <_sbrk+0x22>
-  {
-    __sbrk_heap_end = &_end;
  8001460:	4b11      	ldr	r3, [pc, #68]	@ (80014a8 <_sbrk+0x64>)
  8001462:	4a12      	ldr	r2, [pc, #72]	@ (80014ac <_sbrk+0x68>)
  8001464:	601a      	str	r2, [r3, #0]
-  }
-
-  /* Protect heap from growing into the reserved MSP stack */
-  if (__sbrk_heap_end + incr > max_heap)
  8001466:	4b10      	ldr	r3, [pc, #64]	@ (80014a8 <_sbrk+0x64>)
  8001468:	681a      	ldr	r2, [r3, #0]
  800146a:	687b      	ldr	r3, [r7, #4]
@@ -3319,33 +3298,23 @@ void *_sbrk(ptrdiff_t incr)
  800146e:	693a      	ldr	r2, [r7, #16]
  8001470:	429a      	cmp	r2, r3
  8001472:	d207      	bcs.n	8001484 <_sbrk+0x40>
-  {
-    errno = ENOMEM;
  8001474:	f003 f9d4 	bl	8004820 <__errno>
  8001478:	0003      	movs	r3, r0
  800147a:	220c      	movs	r2, #12
  800147c:	601a      	str	r2, [r3, #0]
-    return (void *)-1;
  800147e:	2301      	movs	r3, #1
  8001480:	425b      	negs	r3, r3
  8001482:	e009      	b.n	8001498 <_sbrk+0x54>
-  }
-
-  prev_heap_end = __sbrk_heap_end;
  8001484:	4b08      	ldr	r3, [pc, #32]	@ (80014a8 <_sbrk+0x64>)
  8001486:	681b      	ldr	r3, [r3, #0]
  8001488:	60fb      	str	r3, [r7, #12]
-  __sbrk_heap_end += incr;
  800148a:	4b07      	ldr	r3, [pc, #28]	@ (80014a8 <_sbrk+0x64>)
  800148c:	681a      	ldr	r2, [r3, #0]
  800148e:	687b      	ldr	r3, [r7, #4]
  8001490:	18d2      	adds	r2, r2, r3
  8001492:	4b05      	ldr	r3, [pc, #20]	@ (80014a8 <_sbrk+0x64>)
  8001494:	601a      	str	r2, [r3, #0]
-
-  return (void *)prev_heap_end;
  8001496:	68fb      	ldr	r3, [r7, #12]
-}
  8001498:	0018      	movs	r0, r3
  800149a:	46bd      	mov	sp, r7
  800149c:	b006      	add	sp, #24
@@ -3375,110 +3344,49 @@ void SystemInit(void)
 	...
 
 080014bc <Reset_Handler>:
-
-  .section .text.Reset_Handler
-  .weak Reset_Handler
-  .type Reset_Handler, %function
-Reset_Handler:
-  ldr   r0, =_estack
  80014bc:	480d      	ldr	r0, [pc, #52]	@ (80014f4 <LoopForever+0x2>)
-  mov   sp, r0          /* set stack pointer */
  80014be:	4685      	mov	sp, r0
-
-/* Call the clock system initialization function.*/
-  bl  SystemInit
  80014c0:	f7ff fff6 	bl	80014b0 <SystemInit>
-
-/* Copy the data segment initializers from flash to SRAM */
-  ldr r0, =_sdata
  80014c4:	480c      	ldr	r0, [pc, #48]	@ (80014f8 <LoopForever+0x6>)
-  ldr r1, =_edata
  80014c6:	490d      	ldr	r1, [pc, #52]	@ (80014fc <LoopForever+0xa>)
-  ldr r2, =_sidata
  80014c8:	4a0d      	ldr	r2, [pc, #52]	@ (8001500 <LoopForever+0xe>)
-  movs r3, #0
  80014ca:	2300      	movs	r3, #0
-  b LoopCopyDataInit
  80014cc:	e002      	b.n	80014d4 <LoopCopyDataInit>
 
 080014ce <CopyDataInit>:
-
-CopyDataInit:
-  ldr r4, [r2, r3]
  80014ce:	58d4      	ldr	r4, [r2, r3]
-  str r4, [r0, r3]
  80014d0:	50c4      	str	r4, [r0, r3]
-  adds r3, r3, #4
  80014d2:	3304      	adds	r3, #4
 
 080014d4 <LoopCopyDataInit>:
-
-LoopCopyDataInit:
-  adds r4, r0, r3
  80014d4:	18c4      	adds	r4, r0, r3
-  cmp r4, r1
  80014d6:	428c      	cmp	r4, r1
-  bcc CopyDataInit
  80014d8:	d3f9      	bcc.n	80014ce <CopyDataInit>
-
-/* Zero fill the bss segment. */
-  ldr r2, =_sbss
  80014da:	4a0a      	ldr	r2, [pc, #40]	@ (8001504 <LoopForever+0x12>)
-  ldr r4, =_ebss
  80014dc:	4c0a      	ldr	r4, [pc, #40]	@ (8001508 <LoopForever+0x16>)
-  movs r3, #0
  80014de:	2300      	movs	r3, #0
-  b LoopFillZerobss
  80014e0:	e001      	b.n	80014e6 <LoopFillZerobss>
 
 080014e2 <FillZerobss>:
-
-FillZerobss:
-  str  r3, [r2]
  80014e2:	6013      	str	r3, [r2, #0]
-  adds r2, r2, #4
  80014e4:	3204      	adds	r2, #4
 
 080014e6 <LoopFillZerobss>:
-
-LoopFillZerobss:
-  cmp r2, r4
  80014e6:	42a2      	cmp	r2, r4
-  bcc FillZerobss
  80014e8:	d3fb      	bcc.n	80014e2 <FillZerobss>
-
-/* Call static constructors */
-  bl __libc_init_array
  80014ea:	f003 f99f 	bl	800482c <__libc_init_array>
-/* Call the application s entry point.*/
-  bl main
  80014ee:	f7ff f89f 	bl	8000630 <main>
 
 080014f2 <LoopForever>:
-
-LoopForever:
-  b LoopForever
  80014f2:	e7fe      	b.n	80014f2 <LoopForever>
-  ldr   r0, =_estack
  80014f4:	20002000 	.word	0x20002000
-  ldr r0, =_sdata
  80014f8:	20000000 	.word	0x20000000
-  ldr r1, =_edata
  80014fc:	20000070 	.word	0x20000070
-  ldr r2, =_sidata
  8001500:	080052bc 	.word	0x080052bc
-  ldr r2, =_sbss
  8001504:	20000070 	.word	0x20000070
-  ldr r4, =_ebss
  8001508:	20000394 	.word	0x20000394
 
 0800150c <ADC1_IRQHandler>:
- * @retval None
-*/
-  .section .text.Default_Handler,"ax",%progbits
-Default_Handler:
-Infinite_Loop:
-  b Infinite_Loop
  800150c:	e7fe      	b.n	800150c <ADC1_IRQHandler>
 	...
 
@@ -12527,21 +12435,21 @@ static void fallingEdge(void)
  800452c:	23a0      	movs	r3, #160	@ 0xa0
  800452e:	05db      	lsls	r3, r3, #23
  8004530:	2200      	movs	r2, #0
- 8004532:	2180      	movs	r1, #128	@ 0x80
+ 8004532:	2140      	movs	r1, #64	@ 0x40
  8004534:	0018      	movs	r0, r3
  8004536:	f7fe f901 	bl	800273c <HAL_GPIO_WritePin>
     HAL_GPIO_WritePin(GPIO_PORT, E_Pin, GPIO_PIN_SET);
  800453a:	23a0      	movs	r3, #160	@ 0xa0
  800453c:	05db      	lsls	r3, r3, #23
  800453e:	2201      	movs	r2, #1
- 8004540:	2180      	movs	r1, #128	@ 0x80
+ 8004540:	2140      	movs	r1, #64	@ 0x40
  8004542:	0018      	movs	r0, r3
  8004544:	f7fe f8fa 	bl	800273c <HAL_GPIO_WritePin>
     HAL_GPIO_WritePin(GPIO_PORT, E_Pin, GPIO_PIN_RESET);
  8004548:	23a0      	movs	r3, #160	@ 0xa0
  800454a:	05db      	lsls	r3, r3, #23
  800454c:	2200      	movs	r2, #0
- 800454e:	2180      	movs	r1, #128	@ 0x80
+ 800454e:	2140      	movs	r1, #64	@ 0x40
  8004550:	0018      	movs	r0, r3
  8004552:	f7fe f8f3 	bl	800273c <HAL_GPIO_WritePin>
     HAL_Delay(1);
@@ -12596,7 +12504,7 @@ static void fallingEdge(void)
  80045a8:	4013      	ands	r3, r2
  80045aa:	b2da      	uxtb	r2, r3
  80045ac:	2380      	movs	r3, #128	@ 0x80
- 80045ae:	0159      	lsls	r1, r3, #5
+ 80045ae:	0119      	lsls	r1, r3, #4
  80045b0:	23a0      	movs	r3, #160	@ 0xa0
  80045b2:	05db      	lsls	r3, r3, #23
  80045b4:	0018      	movs	r0, r3
@@ -12610,7 +12518,7 @@ static void fallingEdge(void)
  80045c4:	4013      	ands	r3, r2
  80045c6:	b2da      	uxtb	r2, r3
  80045c8:	2380      	movs	r3, #128	@ 0x80
- 80045ca:	0119      	lsls	r1, r3, #4
+ 80045ca:	0159      	lsls	r1, r3, #5
  80045cc:	23a0      	movs	r3, #160	@ 0xa0
  80045ce:	05db      	lsls	r3, r3, #23
  80045d0:	0018      	movs	r0, r3
@@ -12638,14 +12546,14 @@ static void sendCommand(char cmd)
  80045ea:	1dfb      	adds	r3, r7, #7
  80045ec:	701a      	strb	r2, [r3, #0]
 	#ifdef LCD8Bit
-    	HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_RESET);
+    	HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_RESET);
 		send8Bits(cmd);
 	#else
-	    HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_RESET);
+	    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_RESET);
  80045ee:	23a0      	movs	r3, #160	@ 0xa0
  80045f0:	05db      	lsls	r3, r3, #23
  80045f2:	2200      	movs	r2, #0
- 80045f4:	2140      	movs	r1, #64	@ 0x40
+ 80045f4:	2180      	movs	r1, #128	@ 0x80
  80045f6:	0018      	movs	r0, r3
  80045f8:	f7fe f8a0 	bl	800273c <HAL_GPIO_WritePin>
 		send4Bits(cmd >> 4);
@@ -12678,14 +12586,14 @@ static void sendData(char data)
  8004624:	1dfb      	adds	r3, r7, #7
  8004626:	701a      	strb	r2, [r3, #0]
 	#ifdef LCD8Bit
-    	HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_SET);
+    	HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_SET);
 		send8Bits(data);
 	#else
-	    HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, GPIO_PIN_SET);
+	    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, GPIO_PIN_SET);
  8004628:	23a0      	movs	r3, #160	@ 0xa0
  800462a:	05db      	lsls	r3, r3, #23
  800462c:	2201      	movs	r2, #1
- 800462e:	2140      	movs	r1, #64	@ 0x40
+ 800462e:	2180      	movs	r1, #128	@ 0x80
  8004630:	0018      	movs	r0, r3
  8004632:	f7fe f883 	bl	800273c <HAL_GPIO_WritePin>
 		send4Bits(data >> 4);
@@ -12769,14 +12677,14 @@ void initLCD(void)
  800469c:	23a0      	movs	r3, #160	@ 0xa0
  800469e:	05db      	lsls	r3, r3, #23
  80046a0:	2200      	movs	r2, #0
- 80046a2:	2180      	movs	r1, #128	@ 0x80
+ 80046a2:	2140      	movs	r1, #64	@ 0x40
  80046a4:	0018      	movs	r0, r3
  80046a6:	f7fe f849 	bl	800273c <HAL_GPIO_WritePin>
-    HAL_GPIO_WritePin(GPIO_PORT, RS_LED_Pin, 	 GPIO_PIN_RESET);
+    HAL_GPIO_WritePin(GPIO_PORT, RS_Pin, 	 GPIO_PIN_RESET);
  80046aa:	23a0      	movs	r3, #160	@ 0xa0
  80046ac:	05db      	lsls	r3, r3, #23
  80046ae:	2200      	movs	r2, #0
- 80046b0:	2140      	movs	r1, #64	@ 0x40
+ 80046b0:	2180      	movs	r1, #128	@ 0x80
  80046b2:	0018      	movs	r0, r3
  80046b4:	f7fe f842 	bl	800273c <HAL_GPIO_WritePin>
 

@@ -72,8 +72,8 @@ void Error_Handler(void);
 #define D5_GPIO_Port GPIOA
 #define EN_Pin GPIO_PIN_6
 #define EN_GPIO_Port GPIOA
-#define RS_Pin GPIO_PIN_7
-#define RS_GPIO_Port GPIOA
+#define RK_Pin GPIO_PIN_7
+#define RK_GPIO_Port GPIOA
 #define Trigg_Input_Pin GPIO_PIN_1
 #define Trigg_Input_GPIO_Port GPIOB
 #define Trigg_Input_EXTI_IRQn EXTI0_1_IRQn

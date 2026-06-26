@@ -61,8 +61,8 @@ all: main-build
 main-build: Detektor\ przejscia.elf secondary-outputs
 
 # Tool invocations
-Detektor\ przejscia.elf Detektor\ przejscia.map: $(OBJS) $(USER_OBJS) C:\Users\Michi\Desktop\PW\Pracownia\FInal\ Code\Detektor\ przejscia\STM32G031K8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
-	arm-none-eabi-gcc -o "Detektor przejscia.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m0plus -T"C:\Users\Michi\Desktop\PW\Pracownia\FInal Code\Detektor przejscia\STM32G031K8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Detektor przejscia.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
+Detektor\ przejscia.elf Detektor\ przejscia.map: $(OBJS) $(USER_OBJS) C:\Users\Michi\Desktop\PW\Pracownia\Transformer\ Connecting\ Device\TransformerConnectingDevice\Firmware\STM32G031K8TX_FLASH.ld makefile objects.list $(OPTIONAL_TOOL_DEPS)
+	arm-none-eabi-gcc -o "Detektor przejscia.elf" @"objects.list" $(USER_OBJS) $(LIBS) -mcpu=cortex-m0plus -T"C:\Users\Michi\Desktop\PW\Pracownia\Transformer Connecting Device\TransformerConnectingDevice\Firmware\STM32G031K8TX_FLASH.ld" --specs=nosys.specs -Wl,-Map="Detektor przejscia.map" -Wl,--gc-sections -static --specs=nano.specs -mfloat-abi=soft -mthumb -Wl,--start-group -lc -lm -Wl,--end-group
 	@echo 'Finished building target: $@'
 	@echo ' '
 

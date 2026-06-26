@@ -1,6 +1,6 @@
 stm32-lcd-lib-main/Src/lcd.o: ../stm32-lcd-lib-main/Src/lcd.c \
  ../stm32-lcd-lib-main/Inc/lcd.h ../stm32-lcd-lib-main/Inc/lcd_config.h \
- ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal.h \
+ ../Core/Inc/main.h ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal.h \
  ../Core/Inc/stm32g0xx_hal_conf.h \
  ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_rcc.h \
  ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_def.h \
@@ -37,6 +37,7 @@ stm32-lcd-lib-main/Src/lcd.o: ../stm32-lcd-lib-main/Src/lcd.c \
  ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_uart_ex.h
 ../stm32-lcd-lib-main/Inc/lcd.h:
 ../stm32-lcd-lib-main/Inc/lcd_config.h:
+../Core/Inc/main.h:
 ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal.h:
 ../Core/Inc/stm32g0xx_hal_conf.h:
 ../Drivers/STM32G0xx_HAL_Driver/Inc/stm32g0xx_hal_rcc.h:
